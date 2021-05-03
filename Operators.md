@@ -68,3 +68,84 @@ var table = {
   24 <- 48
 }
 ```
+
+## Arithmetic operators
+### `+`
+Addition operator in its binary form or neutral operator in its unary form. Its behavior varies depending on data types added together.
+```
+var str1 = "abcd"
+var str2 = "efgh"
+var str3 = str1 + str2 // str3 == "abcdefgh"
+
+var num1 = 21
+var num2 = 0.37
+var num3 = num1 + num2 // num3 == 21.37
+
+// For functions '+' acts as a function pipeline.
+var func1 = fn(a, b) {
+  io.println(@a, @b)
+}
+
+var func2 = fn(a, b, c) {
+  ret (a + b) * c
+}
+
+var func3 = func1 + func2
+// func3 == fn(a, b, c) {
+//   io.println(@a, @b)
+//   ret (a + b) * c
+// }
+```
+
+### `*`
+Multiplication operator has only a binary form and its behavior varies depending on data types multiplied together.
+```
+var num1 = 133.5625
+var num2 = 16
+var num3 = num1 * num2 // num3 == 2137
+
+var str = "hello"
+var str2 = str * 2 // str2 == "hellohello"
+
+var func1 = fn() { io.println("hello") }
+var func2 = func1 * 4
+// func2 == fn() {
+//  io.println("hello")
+//  io.println("hello")
+//  io.println("hello")
+//  io.println("hello")
+// }
+```
+
+### `-`
+Subtraction operator in its binary form or arithmetic negation in its unary form. Valid only for numbers.
+```
+var num1 = 21.48
+var num2 = 0.11
+var num3 = num1 - num2 // num3 == 21.37
+
+var num4 = -num3 // num4 == -21.37
+```
+
+### `/`
+The division operator has only a binary form and is valid only for numbers.
+```
+var num1 = 6411
+var num2 = 3
+var num3 = num1 / num2 // num3 == 2137
+```
+
+### `%`
+The modulo operator has only a binary form and is valid only for numbers.
+```
+var num1 = 128220
+var num2 = 2137
+var num3 = num1 % num2 // num3 == 0
+```
+
+### `$`
+The floor operator has only a unary form and is valid only for numbers. It will get the closest integer value rounding it down.
+```
+var num1 = 2137.420
+var num2 = $num1 // num2 == 2137
+```
